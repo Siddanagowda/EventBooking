@@ -31,3 +31,20 @@
 ## Phase 6 — Booking History & Cancellation
 - Wrote TDD booking history & cancellation tests (`backend/tests/test_booking_history_cancel.py`) covering user-scoped booking history with event details, cancellation seat restoration and status update, owner-only access (403), past-event rejection (400), double-cancellation rejection (409), invalid ID (404), unauthenticated access (401), and concurrent PostgreSQL cancellation safety (Red phase: `8 failed, 1 passed`).
 - Implemented `BookingWithEventResponse`, `list_user_bookings`, `cancel_booking` (row-level locking on `Booking` then `Event` in one transaction), and `GET /api/bookings/me`, `POST /api/bookings/{id}/cancel`.
+
+## Phase 7 — Frontend Foundation & Authentication UI
+- Installed Vitest, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `@testing-library/dom`, and `jsdom`.
+- Implemented JWT session utilities (`frontend/src/utils/token.ts` using tab-scoped `sessionStorage` with client-side `exp`/claim checks and documented XSS/persistence trade-offs), Axios request/401-logout interceptors (`frontend/src/api/client.ts`), auth API calls (`frontend/src/api/auth.ts`), `AuthContext`, and `ProtectedRoute` (with role-based access control).
+- Implemented responsive `Layout`, `HomePage`, `LoginPage`, `RegisterPage`, `DashboardPage` & `AdminPage` shells, and `NotFoundPage`.
+- Verified with Vitest + React Testing Library (`9 passed`), `tsc -b && vite build`, `oxlint`, and live end-to-end browser verification against the FastAPI + PostgreSQL backend.
+
+## Phase 8 — Event Browsing, Searching, Booking & Event Administration UI
+- Added event/booking TypeScript types (`frontend/src/types/event.ts`), API wrappers (`frontend/src/api/events.ts`), and formatting utilities (`frontend/src/utils/format.ts`).
+- Built user event browsing, multi-criteria search/filter bar, clear filters, event details modal, and ticket booking controls (`EventCard.tsx`, `EventSearchBar.tsx`, `EventDetailsModal.tsx`, `DashboardPage.tsx`), disabling booking for sold-out or started events and refreshing seat availability after booking.
+- Built admin event management dashboard (`AdminPage.tsx`, `EventFormModal.tsx`, `AddSeatsModal.tsx`, `ConfirmDialog.tsx`) for creating, editing, deleting (with confirmation dialog), and adding seats to events.
+- Added Phase 8 Vitest + RTL tests (`frontend/src/__tests__/events.test.tsx`); full frontend suite (`15 passed`), production build, and `oxlint` (`0 errors`) all succeeded.
+
+## Phase 9 — My Bookings & Cancellation UI
+- Added `BookingWithEventItem` type (`frontend/src/types/event.ts`) and booking API helpers (`frontend/src/api/bookings.ts`: `fetchMyBookings`, `cancelBooking`).
+- Implemented `MyBookingsPage` (`frontend/src/pages/MyBookingsPage.tsx`) displaying event details, ticket count, total price, booking date, backend-sourced status (`confirmed` / `cancelled`), loading/empty/error states, cancel button visibility rules (hidden for cancelled or past events), confirmation dialog before cancellation, and list refresh after cancellation.
+- Added `/bookings` protected route (`App.tsx`) and `My Bookings` navigation links (`Layout.tsx`), and wrote Vitest + RTL tests (`frontend/src/__tests__/bookings.test.tsx`; full frontend suite `22 passed`, build and lint passing with `0 errors`).
