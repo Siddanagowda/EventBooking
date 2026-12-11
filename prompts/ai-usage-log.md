@@ -14,3 +14,8 @@
 - Started `postgres:16-alpine` Docker container on verified free port `5435` and verified Phase 1 `/health` and DB connectivity tests (`4 passed`).
 - Wrote TDD model tests (`backend/tests/conftest.py`, `backend/tests/test_models.py`) covering table/column existence, unique constraints, foreign keys, seat/price/ticket/role/status check constraints, ORM relationships, and booking `total_price` snapshot calculation (Red phase: `13 failed, 4 passed`).
 - Implemented `User`, `Event`, and `Booking` SQLAlchemy models (`backend/app/models/`), updated `backend/alembic/env.py`, generated initial Alembic migration `3d17be8cdb74_create_users_events_bookings_tables.py`, applied `alembic upgrade head`, verified tables in PostgreSQL, and ran full backend test suite (`17 passed`).
+
+## Phase 3 — User Registration, Login & JWT Authentication
+- Added `bcrypt`, `pyjwt`, and `email-validator` to `backend/requirements.txt` and JWT settings (`JWT_SECRET_KEY`, `JWT_ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES`) to `.env.example`, `backend/.env.example`, and `app/config.py`.
+- Wrote TDD auth tests (`backend/tests/test_auth.py`) covering registration, admin role escalation prevention, duplicate email rejection, invalid inputs, bcrypt hashing, login JWT claims, invalid/expired/missing tokens, normal user access, and admin authorization (Red phase: `17 failed`).
+- Implemented `app/schemas/auth.py`, `app/services/security.py`, `app/services/auth_service.py`, `app/dependencies/auth.py`, and `app/routers/auth.py` (`POST /api/auth/register`, `POST /api/auth/login`), and ran full backend suite (`34 passed`).

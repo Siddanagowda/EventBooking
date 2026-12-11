@@ -11,9 +11,11 @@ def test_settings_reads_database_url_from_environment(monkeypatch: pytest.Monkey
 
     expected_url = "postgresql+psycopg://test_user:test_pass@localhost:5435/event_booking"
     monkeypatch.setenv("DATABASE_URL", expected_url)
+    monkeypatch.setenv("JWT_SECRET_KEY", "test-secret-key")
 
     settings = Settings(_env_file=None)
     assert settings.database_url == expected_url
+    assert settings.jwt_secret_key == "test-secret-key"
 
 
 def test_check_database_connection_succeeds() -> None:

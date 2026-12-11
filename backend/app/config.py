@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = Field(..., alias="DATABASE_URL")
     cors_origins: str = Field(default="http://localhost:5173", alias="CORS_ORIGINS")
+    jwt_secret_key: str = Field(..., alias="JWT_SECRET_KEY")
+    jwt_algorithm: str = Field(default="HS256", alias="JWT_ALGORITHM")
+    access_token_expire_minutes: int = Field(default=60, alias="ACCESS_TOKEN_EXPIRE_MINUTES")
 
     model_config = SettingsConfigDict(
         env_file=(str(_BACKEND_ENV), str(_ROOT_ENV)),
