@@ -48,3 +48,15 @@
 - Added `BookingWithEventItem` type (`frontend/src/types/event.ts`) and booking API helpers (`frontend/src/api/bookings.ts`: `fetchMyBookings`, `cancelBooking`).
 - Implemented `MyBookingsPage` (`frontend/src/pages/MyBookingsPage.tsx`) displaying event details, ticket count, total price, booking date, backend-sourced status (`confirmed` / `cancelled`), loading/empty/error states, cancel button visibility rules (hidden for cancelled or past events), confirmation dialog before cancellation, and list refresh after cancellation.
 - Added `/bookings` protected route (`App.tsx`) and `My Bookings` navigation links (`Layout.tsx`), and wrote Vitest + RTL tests (`frontend/src/__tests__/bookings.test.tsx`; full frontend suite `22 passed`, build and lint passing with `0 errors`).
+
+## Phase 10 — System Integration, Testing & Quality Assurance
+- Executed full backend test suite (`91 passed` in `23.11s`) covering auth, role authorization, events CRUD/search, ticket booking, add-seats, booking history/cancellation, DB constraints, and multi-thread PostgreSQL concurrency.
+- Executed full frontend test suite (`22 passed` across 3 files in `12.77s`), `oxlint` (`0 errors`, `4 warnings`), `tsc -b --noEmit` (`0 errors`), and `vite build` (`184ms`).
+- Executed full 15-step live E2E integration journey in the browser against FastAPI (`127.0.0.1:8000`), Vite (`localhost:5173`), and Docker PostgreSQL (`5435`), verifying admin event lifecycle + user registration/login/search/book/cancel/seat-restoration.
+- Audited source code for secrets, `console.log`, and unused code, and documented remaining low-severity findings.
+
+## Phase 11 — Assessment Submission Preparation
+- Captured 8 genuine live application screenshots into `docs/screenshots/` (`01-login.png` through `08-admin-dashboard.png`).
+- Exported and redacted the complete unedited Antigravity conversation history (`prompts/session-transcript.jsonl`, `593` entries) and added `prompts/README.md` documenting tool provenance and redactions.
+- Created comprehensive `README.md` (with `My AI Usage` section, schema, API docs, setup, screenshots) and `TEST_REPORT.md` using verified command outputs.
+- Verified `.env` is ignored by Git, Docker PostgreSQL is healthy, migrations are at `head`, and all backend/frontend tests pass.
