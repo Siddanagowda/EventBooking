@@ -23,3 +23,11 @@
 ## Phase 4 — Event Management REST APIs
 - Wrote TDD event tests (`backend/tests/test_events.py`) covering admin create/update/delete, role checks, duplicate `event_code` (409), invalid payloads, upcoming listing excluding past events, multi-criteria search (name, venue, category, date range, price range), partial update preservation, and safe deletion blocking events with bookings (Red phase: `22 failed`).
 - Implemented `app/schemas/event.py`, `app/services/event_service.py`, and `app/routers/events.py` (`POST /api/events`, `GET /api/events`, `GET /api/events/search`, `PUT /api/events/{id}`, `DELETE /api/events/{id}`).
+
+## Phase 5 — Ticket Booking & Admin Seat Management
+- Wrote TDD booking & concurrency tests (`backend/tests/test_bookings.py`) covering 1/multiple tickets, strict integer validation, sold-out/past/oversell/missing-event rejections, price snapshot preservation, admin add-seats, and multi-thread PostgreSQL concurrency testing (Red phase: `25 failed, 1 passed`).
+- Implemented `app/schemas/booking.py`, `app/services/booking_service.py` (with `SELECT ... FOR UPDATE` row-level locking on PostgreSQL), and `app/routers/bookings.py` (`POST /api/events/{id}/book`, `POST /api/events/{id}/add-seats`).
+
+## Phase 6 — Booking History & Cancellation
+- Wrote TDD booking history & cancellation tests (`backend/tests/test_booking_history_cancel.py`) covering user-scoped booking history with event details, cancellation seat restoration and status update, owner-only access (403), past-event rejection (400), double-cancellation rejection (409), invalid ID (404), unauthenticated access (401), and concurrent PostgreSQL cancellation safety (Red phase: `8 failed, 1 passed`).
+- Implemented `BookingWithEventResponse`, `list_user_bookings`, `cancel_booking` (row-level locking on `Booking` then `Event` in one transaction), and `GET /api/bookings/me`, `POST /api/bookings/{id}/cancel`.
