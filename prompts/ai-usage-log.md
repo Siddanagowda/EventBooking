@@ -19,3 +19,7 @@
 - Added `bcrypt`, `pyjwt`, and `email-validator` to `backend/requirements.txt` and JWT settings (`JWT_SECRET_KEY`, `JWT_ALGORITHM`, `ACCESS_TOKEN_EXPIRE_MINUTES`) to `.env.example`, `backend/.env.example`, and `app/config.py`.
 - Wrote TDD auth tests (`backend/tests/test_auth.py`) covering registration, admin role escalation prevention, duplicate email rejection, invalid inputs, bcrypt hashing, login JWT claims, invalid/expired/missing tokens, normal user access, and admin authorization (Red phase: `17 failed`).
 - Implemented `app/schemas/auth.py`, `app/services/security.py`, `app/services/auth_service.py`, `app/dependencies/auth.py`, and `app/routers/auth.py` (`POST /api/auth/register`, `POST /api/auth/login`), and ran full backend suite (`34 passed`).
+
+## Phase 4 — Event Management REST APIs
+- Wrote TDD event tests (`backend/tests/test_events.py`) covering admin create/update/delete, role checks, duplicate `event_code` (409), invalid payloads, upcoming listing excluding past events, multi-criteria search (name, venue, category, date range, price range), partial update preservation, and safe deletion blocking events with bookings (Red phase: `22 failed`).
+- Implemented `app/schemas/event.py`, `app/services/event_service.py`, and `app/routers/events.py` (`POST /api/events`, `GET /api/events`, `GET /api/events/search`, `PUT /api/events/{id}`, `DELETE /api/events/{id}`).
